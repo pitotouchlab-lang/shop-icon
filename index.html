@@ -8,80 +8,14 @@
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
   <script>
-    // ▼ 下の " " の中に、GASの公開URL（https://script.google.com/.../exec）を入れてください
-    const GAS_URL = "https://script.google.com/macros/s/AKfycby1MilDlCBGW4NULma8ESVSzRAe0gWSCj2JhyuvO5WFXEzFiafotcXHeEAE1H9zDJ6f/exec?id=ic_583831f0a2";
+    // ▼ ここに「店舗LP（本体）」のGAS公開URLを入れてください（白アイコンのURLではありません）
+    const SHOP_LP_URL = "https://script.google.com/macros/s/AKfycbyKjVvAm5BGBg5cbvUaWRv0-osUekvxiRPGvxSh2KgVNQdLjf6KLjTc1QDiIaOecGp-9w/exec?id=oretowatashi01
+";
 
-    const params = new URLSearchParams(window.location.search);
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if ((params.get("launch") === "1" || isStandalone) && GAS_URL.startsWith("http")) {
-      window.location.replace(GAS_URL);
+    if (SHOP_LP_URL.startsWith("http")) {
+      window.location.replace(SHOP_LP_URL);
     }
   </script>
-  <style>
-    body {
-      margin: 0;
-      background: #121212;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      font-family: sans-serif;
-    }
-    .icon-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .icon-btn img {
-      width: 128px;
-      height: 128px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      transition: transform 0.15s ease;
-    }
-    .icon-btn:active img {
-      transform: scale(0.94);
-    }
-    .icon-btn span {
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: bold;
-      letter-spacing: 0.05em;
-    }
-    #warn {
-      display: none;
-      margin-top: 20px;
-      color: #f87171;
-      font-size: 13px;
-      background: #27272a;
-      padding: 8px 14px;
-      border-radius: 8px;
-    }
-  </style>
 </head>
-<body>
-  <a class="icon-btn" id="openLink" href="#">
-    <img src="./icon.png" alt="俺とわたし">
-    <span>俺とわたし</span>
-  </a>
-  <div id="warn">※GASのURLがまだ正しく設定されていません</div>
-  <script>
-    const link = document.getElementById("openLink");
-    if (GAS_URL.startsWith("http")) {
-      link.href = GAS_URL;
-      link.onclick = function() {
-        window.location.href = GAS_URL;
-        return false;
-      };
-    } else {
-      document.getElementById("warn").style.display = "block";
-    }
-  </script>
-</body>
+<body style="margin:0; background:#ffffff;"></body>
 </html>
