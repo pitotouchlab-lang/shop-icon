@@ -8,86 +8,59 @@
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
   <script>
-    // ここに「動くアイコン」のGAS公開URLを貼り付けてください
     const GAS_URL = "https://script.google.com/macros/s/AKfycby1MilDlCBGW4NULma8ESVSzRAe0gWSCj2JhyuvO5WFXEzFiafotcXHeEAE1H9zDJ6f/exec?id=ic_583831f0a2
-
 ";
 
-    // ホーム画面のアイコンから開かれたときだけ即座にGASへ移動
     const params = new URLSearchParams(window.location.search);
-    if (params.get("launch") === "1" && GAS_URL.startsWith("http")) {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if ((params.get("launch") === "1" || isStandalone) && GAS_URL.startsWith("http")) {
       window.location.replace(GAS_URL);
     }
   </script>
   <style>
     body {
       margin: 0;
-      font-family: sans-serif;
-      background: #18181b;
-      color: #ffffff;
+      background: #121212;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
-      box-sizing: border-box;
-      text-align: center;
     }
-    .card {
-      background: #27272a;
-      border-radius: 20px;
-      padding: 28px 20px;
-      max-width: 360px;
-      width: 100%;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    .icon-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .icon-preview {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
+    .icon-btn img {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
       object-fit: cover;
-      margin-bottom: 14px;
-      border: 2px solid #f59e0b;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
     }
-    h1 {
-      font-size: 20px;
-      margin: 0 0 12px;
+    .icon-btn:active img {
+      transform: scale(0.94);
     }
-    .guide {
-      background: #18181b;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: #e4e4e7;
-      margin-bottom: 18px;
-      text-align: left;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      background: #f59e0b;
-      color: #18181b;
-      font-weight: bold;
+    .icon-btn span {
+      color: #ffffff;
+      font-family: sans-serif;
       font-size: 16px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 0.05em;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="./icon.png" alt="アプリアイコン" class="icon-preview">
-    <h1>俺とわたし</h1>
-    <div class="guide">
-      <strong>【アイコンをホーム画面に出す手順】</strong><br>
-      1. 画面右上の <strong>「⋮」</strong> をタップ<br>
-      2. <strong>「ホーム画面に追加」</strong> をタップ<br>
-      ※追加後、ホーム画面のアイコンを押すと直接アプリが開きます。
-    </div>
-    <button class="btn" onclick="location.href=GAS_URL">▶ そのままアプリを開く</button>
-  </div>
+  <a class="icon-btn" id="openLink" href="#">
+    <img src="./icon.png" alt="俺とわたし">
+    <span>俺とわたし</span>
+  </a>
+  <script>
+    document.getElementById("openLink").href = GAS_URL;
+  </script>
 </body>
 </html>
