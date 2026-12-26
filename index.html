@@ -2,19 +2,29 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>俺とわたし</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
-  <script>
-    // ▼ ここに「店舗LP（本体）」のGAS公開URLを入れてください（白アイコンのURLではありません）
-    const SHOP_LP_URL = "https://script.google.com/macros/s/AKfycbyKjVvAm5BGBg5cbvUaWRv0-osUekvxiRPGvxSh2KgVNQdLjf6KLjTc1QDiIaOecGp-9w/exec?id=oretowatashi01";
-
-    if (SHOP_LP_URL.startsWith("http")) {
-      window.location.replace(SHOP_LP_URL);
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #121212;
     }
-  </script>
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
 </head>
-<body style="margin:0; background:#ffffff;"></body>
+<body>
+  <iframe src="https://script.google.com/macros/s/AKfycbyKjVvAm5BGBg5cbvUaWRv0-osUekvxiRPGvxSh2KgVNQdLjf6KLjTc1QDIIaOecGp-9w/exec?id=oretowatashi01" allow="geolocation; camera; microphone"></iframe>
+</body>
 </html>
