@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>俺とわたし</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon.png">
@@ -13,18 +13,20 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      overflow: hidden;
-      background: #121212;
+      background: #ffffff;
     }
-    iframe {
+    .app-frame {
       border: none;
       width: 100%;
-      height: 100%;
+      height: 100vh;
+      height: 100dvh;
       display: block;
     }
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbyKjVvAm5BGBg5cbvUaWRv0-osUekvxiRPGvxSh2KgVNQdLjf6KLjTc1QDiIaOecGp-9w/exec?id=oretowatashi01" allow="geolocation; camera; microphone"></iframe>
+  <!-- ▼ src="" の中は、今設定しているGASのURLをそのまま使ってください -->
+  <iframe class="app-frame" src="https://script.google.com/macros/s/AKfycbyKjVvAm5BGBg5cbvUaWRv0-osUekvxiRPGvxSh2KgVNQdLjf6KLjTc1QDiIaOecGp-9w/exec?id=oretowatashi01
+" allow="geolocation; camera; microphone"></iframe>
 </body>
 </html>
